@@ -4,6 +4,11 @@
   "description": "Tree view scoped to the folders relevant to the feature you're currently working on.",
   "version": "0.0.1",
   "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rodrigotomonari/vscode-scoped-folders.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
