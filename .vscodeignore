@@ -1,0 +1,10 @@
+.vscode/**
+.claude/**
+src/**
+out/**/*.map
+.gitignore
+.vscodeignore
+mise.toml
+tsconfig.json
+CLAUDE.md
+**/*.vsix

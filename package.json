@@ -1,0 +1,111 @@
+{
+  "name": "scoped-folders",
+  "displayName": "Scoped Folders",
+  "description": "Tree view scoped to the folders relevant to the feature you're currently working on.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Scoped Folders",
+      "properties": {
+        "scopedFolders.features": {
+          "type": "object",
+          "default": {},
+          "scope": "resource",
+          "description": "Map of feature name to the list of folders (relative to the workspace root) relevant to that feature.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "scopedFoldersView",
+          "name": "Scoped Folders"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "scopedFolders.switchFeature",
+        "title": "Scoped Folders: Switch Feature",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "scopedFolders.refresh",
+        "title": "Scoped Folders: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "scopedFolders.addFolderToFeature",
+        "title": "Add to scoped folders list"
+      },
+      {
+        "command": "scopedFolders.removeFolder",
+        "title": "Remove from Current Feature"
+      },
+      {
+        "command": "scopedFolders.openSettings",
+        "title": "Scoped Folders: Edit Features in settings.json",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "scopedFolders.switchFeature",
+          "when": "view == scopedFoldersView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "scopedFolders.refresh",
+          "when": "view == scopedFoldersView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "scopedFolders.openSettings",
+          "when": "view == scopedFoldersView",
+          "group": "navigation@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "scopedFolders.addFolderToFeature",
+          "group": "3_scopedFolders"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "scopedFolders.removeFolder",
+          "when": "view == scopedFoldersView && viewItem == scopedFolders.rootFolder",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^6.0.3"
+  }
+}
